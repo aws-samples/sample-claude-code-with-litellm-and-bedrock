@@ -1,0 +1,9 @@
+# Trivy ignore list. Each entry is a deliberate, documented demo trade-off.
+#
+# AVD-DS-0002 — "Specify at least 1 USER command (non-root) in Dockerfile".
+# The upstream ghcr.io/berriai/litellm-database image runs Prisma client
+# generation / `db push` at startup, which writes into root-owned site-packages;
+# running it as non-root fails with PermissionError (BerriAI/litellm #19859).
+# Making it non-root is a production-hardening task (chown the Prisma/app paths,
+# validate per image tag), out of scope for this demo. See docker/Dockerfile.
+AVD-DS-0002

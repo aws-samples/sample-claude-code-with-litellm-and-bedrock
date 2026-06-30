@@ -1,0 +1,17 @@
+# Copy to terraform.tfvars and edit, or pass with -var / -var-file.
+
+# AWS region to deploy into.
+region = "us-west-2"
+
+# Deployment mode. false = public (CloudFront + internal ALB),
+# true = internal (internal ALB + EC2 Instance Connect bastion).
+internal_mode = false
+
+# Optional WAFv2 WebACL ARN (CLOUDFRONT scope, us-east-1). Public mode only.
+# waf_web_acl_arn = "arn:aws:wafv2:us-east-1:111122223333:global/webacl/my-acl/abcd-1234"
+
+# Optional LiteLLM master key. Leave unset to auto-generate one.
+# litellm_master_key = "sk-my-static-master-key"
+
+# Upstream LiteLLM image tag to build from.
+litellm_image_tag = "main-stable"

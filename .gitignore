@@ -1,0 +1,26 @@
+*.js
+!jest.config.js
+*.d.ts
+node_modules/
+
+# CDK
+cdk.out/
+cdk.context.json
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+
+# Local env
+.env
+.env.local
+*.log
+
+# Build artifacts
+dist/
+build/
+
+# Coding agents
+.kiro
+.claude

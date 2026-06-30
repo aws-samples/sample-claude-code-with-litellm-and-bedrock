@@ -1,0 +1,52 @@
+# LiteLLM proxy configuration.
+#
+# Models point at Amazon Bedrock via the Converse API. The container's
+# task role grants bedrock:Invoke* / bedrock:Converse* / bedrock:Apply*
+# permissions, so no static AWS credentials are required — boto3 picks up
+# the Fargate task role automatically.
+#
+# Inference-profile model IDs are required for cross-region inference and
+# for Anthropic Claude on Bedrock. These entries use the "global.anthropic.*"
+# CRIS (cross-region inference) profiles, which route to the best available
+# region worldwide rather than being pinned to a us./eu./apac. geo.
+#
+# Reference: https://docs.litellm.ai/docs/providers/bedrock
+
+model_list:
+  # ---- Anthropic Claude family on Bedrock (global CRIS endpoint) -------
+  # Opus
+  - model_name: claude-opus-4-8
+    litellm_params:
+      model: bedrock/converse/global.anthropic.claude-opus-4-8
+
+  - model_name: claude-opus-4-7
+    litellm_params:
+      model: bedrock/converse/global.anthropic.claude-opus-4-7
+
+  # Sonnet
+  - model_name: claude-sonnet-4-6
+    litellm_params:
+      model: bedrock/converse/global.anthropic.claude-sonnet-4-6
+
+  # Haiku
+  - model_name: claude-haiku-4-5
+    litellm_params:
+      model: bedrock/converse/global.anthropic.claude-haiku-4-5-20251001-v1:0
+
+litellm_settings:
+  # Use the Anthropic-compatible /v1/messages endpoint so Claude Code can
+  # talk to LiteLLM as if it were the Anthropic API.
+  drop_params: true
+  set_verbose: false
+  # Telemetry off by default; flip to enable callbacks.
+  success_callback: []
+  failure_callback: []
+
+general_settings:
+  # The master key is injected by ECS from Secrets Manager.
+  # master_key is read from the LITELLM_MASTER_KEY env var.
+  store_model_in_db: true
+  # Disable telemetry to Berri.
+  disable_spend_logs: false
+  # Allow the admin UI to be served on the same port (default).
+  ui_access_mode: "admin_only"

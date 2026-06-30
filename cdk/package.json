@@ -1,0 +1,28 @@
+{
+  "name": "claude-code-with-litellm-and-bedrock",
+  "version": "0.1.0",
+  "description": "CDK deployment of LiteLLM (OpenSource) on ECS Fargate fronted by an ALB and CloudFront, talking to Amazon Bedrock through a PrivateLink interface VPC endpoint, with an RDS PostgreSQL backend. Designed to back Claude Code via the Anthropic-compatible LLM gateway.",
+  "bin": {
+    "app": "bin/app.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "cdk": "cdk",
+    "synth": "cdk synth",
+    "deploy": "cdk deploy",
+    "destroy": "cdk destroy"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "aws-cdk": "^2.1128.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.260.0",
+    "cdk-nag": "^3.0.1",
+    "constructs": "^10.6.0",
+    "source-map-support": "^0.5.21"
+  }
+}
