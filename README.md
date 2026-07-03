@@ -5,6 +5,8 @@ Deploy [LiteLLM](https://github.com/BerriAI/litellm) (open-source) on ECS Fargat
 You can deploy with either **AWS CDK** (TypeScript) or **Terraform**. Both options share the same Docker image and `docker/config.yaml`.
 
 > ⚠️ **Not production ready.** This sample is for demonstration purposes only. It is provided "as is" to illustrate the architecture and get you started quickly, and it deliberately trades production hardening for simplicity and low cost. **Do not deploy it as-is for production or any internet-exposed/sensitive workload.** You are responsible for reviewing, hardening, and operating it to meet your own security, compliance, availability, and operational requirements. The [Security](#security) section lists the specific hardening steps you must implement before any production use.
+>
+> A more complete Guidance is available [here](https://github.com/aws-solutions-library-samples/guidance-for-multi-provider-generative-ai-gateway-on-aws.git) and described in the following [Builder Center Blog post](https://builder.aws.com/content/38FlN6HPBRK6WN6g9tRZD0DqZ3u/scale-claude-code-to-hundreds-of-developers-using-amazon-bedrock-with-self-managed-usage-limits) 
 
 ## Architecture
 
